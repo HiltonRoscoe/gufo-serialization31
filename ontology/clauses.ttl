@@ -1,0 +1,333 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#clauses> a owl:Ontology ;
+    dc:title "gUFO Serialization 3.1 clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+ser31:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+ser31:Clause-1_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Terminology"@en .
+
+ser31:Clause-1_2 a cov:Clause ;
+    cov:parentClause ser31:Clause-1 ;
+    cov:clauseNumber "1.2" ;
+    cov:clauseTitle "Namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 Namespaces"@en .
+
+ser31:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Sequence Normalization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Sequence Normalization"@en .
+
+ser31:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Serialization Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Serialization Parameters"@en .
+
+ser31:Clause-3_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Setting Serialization Parameters by Means of a Data Model Instance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Setting Serialization Parameters by Means of a Data Model Instance"@en .
+
+ser31:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Phases of Serialization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4 Phases of Serialization"@en .
+
+ser31:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "XML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5 XML Output Method"@en .
+
+ser31:Clause-5_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the XML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 The Influence of Serialization Parameters upon the XML Output Method"@en .
+
+ser31:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "XHTML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "6 XHTML Output Method"@en .
+
+ser31:Clause-6_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the XHTML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 The Influence of Serialization Parameters upon the XHTML Output Method"@en .
+
+ser31:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "HTML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7 HTML Output Method"@en .
+
+ser31:Clause-7_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Markup for Elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1 Markup for Elements"@en .
+
+ser31:Clause-7_2 a cov:Clause ;
+    cov:parentClause ser31:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Writing Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2 Writing Attributes"@en .
+
+ser31:Clause-7_3 a cov:Clause ;
+    cov:parentClause ser31:Clause-7 ;
+    cov:clauseNumber "7.3" ;
+    cov:clauseTitle "Writing Character Data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.3 Writing Character Data"@en .
+
+ser31:Clause-7_4 a cov:Clause ;
+    cov:parentClause ser31:Clause-7 ;
+    cov:clauseNumber "7.4" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the HTML Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4 The Influence of Serialization Parameters upon the HTML Output Method"@en .
+
+ser31:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Text Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "8 Text Output Method"@en .
+
+ser31:Clause-8_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the Text Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 The Influence of Serialization Parameters upon the Text Output Method"@en .
+
+ser31:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "JSON Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "9 JSON Output Method"@en .
+
+ser31:Clause-9_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the JSON Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "9.1 The Influence of Serialization Parameters upon the JSON Output Method"@en .
+
+ser31:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Adaptive Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10 Adaptive Output Method"@en .
+
+ser31:Clause-10_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-10 ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "The Influence of Serialization Parameters upon the Adaptive Output Method"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1 The Influence of Serialization Parameters upon the Adaptive Output Method"@en .
+
+ser31:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "Character Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11 Character Maps"@en .
+
+ser31:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "12 Conformance"@en .
+
+ser31:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "A References"@en .
+
+ser31:Clause-A_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Normative References"@en .
+
+ser31:Clause-A_2 a cov:Clause ;
+    cov:parentClause ser31:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Informative References"@en .
+
+ser31:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Schema for Serialization Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "B Schema for Serialization Parameters"@en .
+
+ser31:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Summary of Error Conditions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "C Summary of Error Conditions"@en .
+
+ser31:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "List of URI Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "D List of URI Attributes"@en .
+
+ser31:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Checklist of Implementation-Defined and Implementation-Dependent Features"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "E Checklist of Implementation-Defined and Implementation-Dependent Features"@en .
+
+ser31:Clause-E_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-E ;
+    cov:clauseNumber "E.1" ;
+    cov:clauseTitle "Checklist of Implementation-Defined Features"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "E.1 Checklist of Implementation-Defined Features"@en .
+
+ser31:Clause-E_2 a cov:Clause ;
+    cov:parentClause ser31:Clause-E ;
+    cov:clauseNumber "E.2" ;
+    cov:clauseTitle "Checklist of Implementation-Dependent Features"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "E.2 Checklist of Implementation-Dependent Features"@en .
+
+ser31:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Change Log"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "F Change Log"@en .
+
+ser31:Clause-F_1 a cov:Clause ;
+    cov:parentClause ser31:Clause-F ;
+    cov:clauseNumber "F.1" ;
+    cov:clauseTitle "Changes introduced in the Proposed Recommendation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Changes introduced in the Proposed Recommendation"@en .
+
+ser31:Clause-F_2 a cov:Clause ;
+    cov:parentClause ser31:Clause-F ;
+    cov:clauseNumber "F.2" ;
+    cov:clauseTitle "Changes introduced in the second Candidate Recommendation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "F.2 Changes introduced in the second Candidate Recommendation"@en .
+
+ser31:Clause-F_3 a cov:Clause ;
+    cov:parentClause ser31:Clause-F ;
+    cov:clauseNumber "F.3" ;
+    cov:clauseTitle "Changes introduced in the first Candidate Recommendation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "F.3 Changes introduced in the first Candidate Recommendation"@en .
+
+ser31:Clause-F_4 a cov:Clause ;
+    cov:parentClause ser31:Clause-F ;
+    cov:clauseNumber "F.4" ;
+    cov:clauseTitle "Changes applied to previous Public Working Drafts"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "F.4 Changes applied to previous Public Working Drafts"@en .

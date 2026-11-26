@@ -1,0 +1,175 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. The edition test compares cit:citedEdition with
+# cit:modeledEdition. Where they differ, no audited file owl:imports that
+# ontology. Latest version is not an edition match and is not copied.
+# This module does not import the spine IRI.
+
+<https://hiltonroscoe.com/ns/gufo/serialization#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO Serialization 3.1 citation records"@en ;
+    rdfs:comment "Normative and informative references of the recommendation of 21 March 2017. XDM is the import. The other rows are citations."@en .
+
+ser31:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XSLT and XQuery Serialization 3.1, 21 March 2017"@en ;
+    rdfs:comment "The pinned recommendation. No corrigendum is in force for this pin."@en .
+
+ser31:xdm31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model (XDM) 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Data Model 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "The dated this-version address is the recommendation of 21 March 2017. The undated latest-version address is not a different edition. The spine imports the owner. Item, sequence, node, and document node are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+ser31:xmlVersions a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 Fifth Edition or XML 1.1 Second Edition"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), 26 November 2008, or XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The version parameter selects one of the two recommendations. That choice is not equal to the single modeled edition, so the XML ontology is not imported. A serialization is not a document."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition), 26 November 2008" .
+
+ser31:xml11 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.1 (Second Edition), 16 August 2006"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), 26 November 2008, or XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> ;
+    rdfs:comment "Also selected by the version parameter. The ontology is not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+ser31:namespacesVersions a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 or 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or Namespaces in XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The namespace recommendation follows the selected XML version. The pair is not equal to one modeled edition, so neither namespace ontology is imported. Expanded names stay in XDM."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" .
+
+ser31:namespaces11 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1 (Second Edition), 16 August 2006"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or Namespaces in XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "Also selected with XML 1.1. The ontology is not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+ser31:functions31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.1, 21 March 2017" ;
+    rdfs:comment "Owner https://hiltonroscoe.com/ns/gufo/xpath-functions#. No import. Casts, array flattening, Unicode normalization, and URI escaping are not axioms here."@en .
+
+ser31:xpath31 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. This ontology does not wait for an XPath 3.1 ontology. The static context and the dynamic context are not classes here."@en .
+
+ser31:xquery31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 3.1: An XML Query Language, 21 March 2017"@en ;
+    cit:citedEdition "XQuery 3.1: An XML Query Language, 21 March 2017" ;
+    rdfs:comment "A host language of this recommendation. Not imported."@en .
+
+ser31:xslt30 a markup:ReferencedPublication ;
+    rdfs:label "XSL Transformations (XSLT) Version 3.0, Candidate Recommendation 7 February 2017"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 3.0, Candidate Recommendation 7 February 2017" ;
+    rdfs:comment "The serialization recommendation cites the candidate recommendation of 7 February 2017. That is not the recommendation of 8 June 2017. Not imported."@en .
+
+ser31:html5 a markup:ReferencedPublication ;
+    rdfs:label "HTML5, Candidate Recommendation 4 February 2014"@en ;
+    cit:citedEdition "HTML5, Candidate Recommendation 4 February 2014" ;
+    rdfs:comment "Cited as a candidate recommendation. Not a recommendation edition, and no HTML ontology is imported."@en .
+
+ser31:html401 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01 Specification, 24 December 1999"@en ;
+    cit:citedEdition "HTML 4.01 Specification, 24 December 1999" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:polyglot a markup:ReferencedPublication ;
+    rdfs:label "Polyglot Markup, Working Draft 4 February 2014"@en ;
+    cit:citedEdition "Polyglot Markup: A robust profile of the HTML5 vocabulary, Working Draft 4 February 2014" ;
+    rdfs:comment "A working draft. Not imported."@en .
+
+ser31:xhtml10 a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.0 The Extensible HyperText Markup Language (Second Edition), 1 August 2002"@en ;
+    cit:citedEdition "XHTML 1.0 The Extensible HyperText Markup Language (Second Edition), 1 August 2002" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:xhtml11 a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.1 - Module-based XHTML - Second Edition, 23 November 2010"@en ;
+    cit:citedEdition "XHTML 1.1 - Module-based XHTML - Second Edition, 23 November 2010" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:charmodNorm a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Normalization, Working Draft 1 May 2012"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Normalization, Working Draft 1 May 2012" ;
+    rdfs:comment "A working draft. The normalization procedure is not an axiom."@en .
+
+ser31:uax15 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex 15"@en ;
+    cit:citedEdition "Unicode Standard Annex #15, Unicode Normalization Forms, undated" ;
+    rdfs:comment "The recommendation points at the latest annex and does not name a dated edition. Undated is not an edition match. The normalization procedure is not an axiom."@en .
+
+ser31:uax17 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex 17"@en ;
+    cit:citedEdition "Unicode Standard Annex #17, Unicode Character Encoding Model, undated" ;
+    rdfs:comment "The recommendation points at the latest annex and does not name a dated edition. The octet procedure is not an axiom."@en .
+
+ser31:schemaStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    rdfs:comment "Appendix B is a schema of that edition. The structures recommendation of 5 April 2012 is a different edition and is not imported."@en .
+
+ser31:rfc7159 a markup:ReferencedPublication ;
+    rdfs:label "RFC 7159, March 2014"@en ;
+    cit:citedEdition "RFC 7159: The JavaScript Object Notation (JSON) Data Interchange Format, March 2014" ;
+    rdfs:comment "Not imported. JSON text is the result of the JSON output method, not a second document class."@en .
+
+ser31:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, March 1997"@en ;
+    cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels, March 1997" ;
+    rdfs:comment "The keyword meanings are not classes of this language."@en .
+
+ser31:rfc2046 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2046, November 1996"@en ;
+    cit:citedEdition "RFC 2046: Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types, November 1996" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:rfc2978 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2978, October 2000"@en ;
+    cit:citedEdition "RFC 2978: IANA Charset Registration Procedures, October 2000" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:rfc2854 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2854, June 2000"@en ;
+    cit:citedEdition "RFC 2854: The text/html Media Type, June 2000" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:rfc3236 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3236, January 2002"@en ;
+    cit:citedEdition "RFC 3236: The application/xhtml+xml Media Type, January 2002" ;
+    rdfs:comment "Not imported."@en .
+
+ser31:ianaCharsets a markup:ReferencedPublication ;
+    rdfs:label "IANA Character Sets, October 2012"@en ;
+    cit:citedEdition "IANA Character Sets, October 2012" ;
+    rdfs:comment "The encoding parameter names a charset. The octet procedure is not an axiom."@en .
+
+ser31:serialization10 a markup:ReferencedPublication ;
+    rdfs:label "XSLT 2.0 and XQuery 1.0 Serialization (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XSLT 2.0 and XQuery 1.0 Serialization (Second Edition), 14 December 2010" ;
+    rdfs:comment "An earlier edition. It is not the recommendation of 21 March 2017."@en .
+
+ser31:xsddt a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "Atomic values are that ontology's individuals. This spine does not import the datatype ontology. The import arrives through XDM."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" .
