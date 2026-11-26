@@ -33,7 +33,7 @@ XDM is imported at `0347265648c9e1944aefffd180132b10e2f08540`. The spine imports
 
 ## gUFO
 
-Particular, then stereotype. The serialization run is the event. An output method is an abstract individual and is not that event. A parameter is a quality and uses `ser31:parameterValue`, a subproperty of `gufo:hasQualityValue`. A process gloss is an event. The archetype placeholder document class is not declared. A result tree is `xdm:DocumentNode`.
+Particular, then stereotype. The serialization run is the event. An output method, the parameter namespace, and a character map are types, and none is a subclass of an abstract individual. A parameter is a quality and uses `ser31:parameterValue`, a subproperty of `gufo:hasQualityValue`. A process gloss is an event. The archetype placeholder document class is not declared. A result tree is `xdm:DocumentNode`.
 
 The octet production is recorded on clause 4. It is not an axiom.
 
