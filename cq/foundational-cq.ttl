@@ -1,0 +1,153 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/serialization#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO Serialization 3.1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, and XDM. An XML serialization is an event. A parameter is a quality. JSON serialization is not sequence normalization. A serialization is not a document node."@en .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/serialization#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/serialization#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-imports-xdm> a cq:Question ;
+    cq:id "imports-xdm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/serialization#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-xml-is-event> a cq:Question ;
+    cq:id "xml-output-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ser31:exampleXml a ser31:Serialization , ser31:XmlOutputMethod , gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-input-sequence> a cq:Question ;
+    cq:id "input-is-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { ser31:exampleXml ser31:inputSequence [ a xdm:Sequence ] }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-result-tree> a cq:Question ;
+    cq:id "normalization-builds-document-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { ser31:exampleNormalization ser31:resultTree [ a xdm:DocumentNode ] }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-encoding-quality> a cq:Question ;
+    cq:id "encoding-is-quality" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          ser31:exampleEncoding a gufo:Quality , ser31:EncodingParameter ;
+            ser31:parameterValue "UTF-8" ;
+            ser31:parameterOf ser31:exampleXml .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-json-method> a cq:Question ;
+    cq:id "json-output-is-serialization" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { ser31:exampleJson a ser31:JsonOutputMethod , ser31:Serialization , gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-xml-json> a cq:Question ;
+    cq:id "xml-disjoint-json" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ser31:XmlOutputMethod ;
+    cq:right ser31:JsonOutputMethod .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-json-normalized> a cq:Question ;
+    cq:id "json-disjoint-normalized" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ser31:JsonOutputMethod ;
+    cq:right ser31:NormalizedSerialization .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-ser-doc> a cq:Question ;
+    cq:id "serialization-disjoint-document-node" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ser31:Serialization ;
+    cq:right xdm:DocumentNode .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-param-ser> a cq:Question ;
+    cq:id "parameter-disjoint-serialization" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ser31:SerializationParameter ;
+    cq:right ser31:Serialization .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-not-document> a cq:Question ;
+    cq:id "serialization-not-document-node" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/serialization#probe-document> a owl:Ontology .
+        ser31:exampleXml a xdm:DocumentNode .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-json-no-norm> a cq:Question ;
+    cq:id "json-not-normalized" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/serialization#probe-json-norm> a owl:Ontology .
+        ser31:exampleJson a ser31:NormalizedSerialization .
+        """ .

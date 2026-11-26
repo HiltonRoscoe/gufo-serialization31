@@ -1,0 +1,47 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/serialization# , prefix ser31.
+# Confirmed on the board before any class. No other namespace is introduced.
+#
+# Imports, before the ontology axiom.
+# gUFO and markup. markup:alignsWith stays declared in markup.
+# XDM 3.1, 21 March 2017. T1. The repository exists.
+# Cited edition and modeled edition are both
+# "XQuery and XPath Data Model 3.1, 21 March 2017".
+# owl:imports https://hiltonroscoe.com/ns/gufo/xdm# at
+# 0347265648c9e1944aefffd180132b10e2f08540.
+# Item, sequence, node, document node, atomic value, map, and array
+# stay in that ontology. This spine does not redeclare them.
+# The class axioms of that commit are in the data-model module.
+# The gate binds the owner IRI to that module.
+# Functions and Operators 3.1 has no import. Built-in functions stay with
+# https://hiltonroscoe.com/ns/gufo/xpath-functions# .
+# This spine does not import XPath 3.1, XQuery 3.1, XSLT 3.0, XML,
+# Namespaces, or a schema ontology.
+# No placeholder document class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/serialization#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    dc:title "gUFO XSLT and XQuery Serialization 3.1 spine"@en ;
+    rdfs:comment """
+        Spine of XSLT and XQuery Serialization 3.1, W3C Recommendation 21 March 2017.
+        gUFO, markup, and XDM are imported. No domain class is declared in this file.
+        Classes are in ontology/serialization.ttl.
+        This file does not import XPath 3.1, the function library, XML, or Namespaces.
+        ser31:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+ser31:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

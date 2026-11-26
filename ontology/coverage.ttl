@@ -1,0 +1,226 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#coverage> a owl:Ontology ;
+    dc:title "gUFO Serialization 3.1 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+ser31:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:Serialization ;
+    cov:addressedBy ser31:SerializationLanguage ;
+    cov:addressedBy ser31:SerializationRecommendation ;
+    rdfs:label "1 coverage"@en .
+
+ser31:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.1 fixes the meanings of the RFC 2119 keywords. Those keywords are not classes of this language." ;
+    rdfs:label "1.1 coverage"@en .
+
+ser31:Coverage-1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:ParameterNamespace ;
+    rdfs:label "1.2 coverage"@en .
+
+ser31:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:SequenceNormalization ;
+    cov:addressedBy ser31:NormalizedSerialization ;
+    rdfs:label "2 coverage"@en .
+
+ser31:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:SerializationParameter ;
+    cov:addressedBy ser31:ImplementationDefinedOutputMethod ;
+    rdfs:label "3 coverage"@en .
+
+ser31:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A data-model instance is evaluated by an XPath, XQuery, or XSLT expression. This ontology does not import XPath 3.1. The supplied instance is an XDM document node and is not redeclared." ;
+    rdfs:label "3.1 coverage"@en .
+
+ser31:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The last phase encodes characters as octets. That byte-production procedure is not an OWL axiom. The serialization event remains a class. Unicode Character Encoding Model is cited without a dated edition." ;
+    rdfs:label "4 coverage"@en .
+
+ser31:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:XmlOutputMethod ;
+    cov:addressedBy ser31:WellFormedOutput ;
+    rdfs:label "5 coverage"@en .
+
+ser31:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the XML method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "5.1 coverage"@en .
+
+ser31:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:XhtmlOutputMethod ;
+    rdfs:label "6 coverage"@en .
+
+ser31:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the XHTML method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "6.1 coverage"@en .
+
+ser31:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:HtmlOutputMethod ;
+    rdfs:label "7 coverage"@en .
+
+ser31:Coverage-7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HTML element markup is a character-by-character writing procedure. It is not an OWL axiom of the HTML output method." ;
+    rdfs:label "7.1 coverage"@en .
+
+ser31:Coverage-7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HTML attribute writing is a character procedure. It is not an OWL axiom of the HTML output method." ;
+    rdfs:label "7.2 coverage"@en .
+
+ser31:Coverage-7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HTML character-data writing is a character procedure. It is not an OWL axiom of the HTML output method." ;
+    rdfs:label "7.3 coverage"@en .
+
+ser31:Coverage-7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the HTML method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "7.4 coverage"@en .
+
+ser31:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:TextOutputMethod ;
+    rdfs:label "8 coverage"@en .
+
+ser31:Coverage-8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the text method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "8.1 coverage"@en .
+
+ser31:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:JsonOutputMethod ;
+    rdfs:label "9 coverage"@en .
+
+ser31:Coverage-9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the JSON method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "9.1 coverage"@en .
+
+ser31:Coverage-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "10" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:AdaptiveOutputMethod ;
+    rdfs:label "10 coverage"@en .
+
+ser31:Coverage-10_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The influence table says which parameters apply to the adaptive method. It does not compute a value, and it is not a second parameter class." ;
+    rdfs:label "10.1 coverage"@en .
+
+ser31:Coverage-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "11" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:CharacterMap ;
+    rdfs:label "11 coverage"@en .
+
+ser31:Coverage-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "12" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:Serializer ;
+    cov:addressedBy ser31:HostLanguage ;
+    cov:addressedBy ser31:SerializationError ;
+    rdfs:label "12 coverage"@en .
+
+ser31:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normative bibliographic entries are citation records in ontology/references.ttl. They are not domain classes." ;
+    rdfs:label "A.1 coverage"@en .
+
+ser31:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Informative bibliographic entries are citation records. They are not domain classes." ;
+    rdfs:label "A.2 coverage"@en .
+
+ser31:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B is an XSD 1.0 structures schema dated 28 October 2004. The structures recommendation of 5 April 2012 is a different edition and is not imported. Parameter classes are not element declarations." ;
+    rdfs:label "B coverage"@en .
+
+ser31:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "encoded" ;
+    cov:addressedBy ser31:SerializationError ;
+    rdfs:label "C coverage"@en .
+
+ser31:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The URI attribute names are a list drawn from the HTML candidate recommendation of 4 February 2014. No HTML ontology is imported." ;
+    rdfs:label "D coverage"@en .
+
+ser31:Coverage-E_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This checklist is non-normative. It repeats implementation-defined behavior already classified with the output methods." ;
+    rdfs:label "E.1 coverage"@en .
+
+ser31:Coverage-E_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This checklist is non-normative. It repeats implementation-dependent behavior already classified with the output methods." ;
+    rdfs:label "E.2 coverage"@en .
+
+ser31:Coverage-F_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This change log is non-normative. It records editorial history of the Proposed Recommendation and adds no class." ;
+    rdfs:label "F.1 coverage"@en .
+
+ser31:Coverage-F_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This change log is non-normative. It records editorial history of the second Candidate Recommendation and adds no class." ;
+    rdfs:label "F.2 coverage"@en .
+
+ser31:Coverage-F_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This change log is non-normative. It records editorial history of the first Candidate Recommendation and adds no class." ;
+    rdfs:label "F.3 coverage"@en .
+
+ser31:Coverage-F_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This change log is non-normative. It records editorial history of earlier drafts and adds no class." ;
+    rdfs:label "F.4 coverage"@en .

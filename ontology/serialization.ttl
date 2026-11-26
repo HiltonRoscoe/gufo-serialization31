@@ -1,0 +1,505 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any class. Particular, then stereotype, on every class.
+#
+# XDM 3.1, 21 March 2017. T1. Repository
+# 0347265648c9e1944aefffd180132b10e2f08540.
+# The spine imports https://hiltonroscoe.com/ns/gufo/xdm# .
+# No owner axiom of sequence, item, node, or document node is restated here.
+# The input is xdm:Sequence. A normalized result tree is xdm:DocumentNode.
+# Neither class is redeclared. A serialization is not that document node.
+#
+# Functions and Operators 3.1, 21 March 2017. T1, no import.
+# Owner https://hiltonroscoe.com/ns/gufo/xpath-functions# .
+# Casts, array flattening, Unicode normalization, and URI escaping stay there.
+#
+# XPath 3.1, 21 March 2017. Not imported. This module does not wait for it.
+# The static context and the dynamic context are not classes here.
+#
+# XML 1.0 (Fifth Edition), 26 November 2008, or XML 1.1 (Second Edition),
+# 16 August 2006. The version parameter selects one. T2. Not an import.
+# A serialization is not an XML document. No document class is declared.
+#
+# Namespaces in XML 1.0 (Third Edition), 8 December 2009, or Namespaces in
+# XML 1.1 (Second Edition), 16 August 2006. The pair follows the XML version.
+# T2. Not an import. Expanded names stay xdm:ExpandedQName.
+#
+# Output methods are event classes. Parameters are quality classes.
+# The octet production is recorded and is not an axiom.
+
+# This module does not owl:imports the spine IRI. That IRI is the shared owner.
+# The spine imports XDM. These axioms are copied into that spine by the gate.
+
+<https://hiltonroscoe.com/ns/gufo/serialization#serialization> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO Serialization 3.1"@en ;
+    rdfs:comment """
+        Output methods, parameters, sequence normalization, and character maps.
+        Particular, then stereotype, on every class.
+        Definitions are original wording. No specification quotation is copied.
+        This module does not redeclare an XDM class and does not declare a document.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language, recommendation, processor, host
+# ---------------------------------------------------------------------------
+
+ser31:SerializationLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "serialization language"@en ;
+    skos:definition "The rule-set of this serialization specification."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The publication that states the rules is an object."@en ;
+    cov:clauseNumber "1" .
+
+ser31:SerializationRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "serialization recommendation"@en ;
+    skos:definition "The recommendation that states these serialization rules."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is the normative publication."@en ;
+    cov:clauseNumber "1" .
+
+ser31:Serializer a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "serializer"@en ;
+    skos:definition "An implementation that performs serialization."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. The implementation is not the serialization event."@en ;
+    cov:clauseNumber "12" .
+
+ser31:HostLanguage a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "host language"@en ;
+    skos:definition "A publication that includes this specification by reference."@en ;
+    rdfs:comment "Object, then Role. The host states conformance for its own environment. It is not the serialization event."@en ;
+    cov:clauseNumber "12" .
+
+ser31:ParameterNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "parameter namespace"@en ;
+    skos:definition "The namespace in which serialization parameter names are defined."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The namespace is not a parameter and not a document."@en ;
+    cov:clauseNumber "1.2" .
+
+# ---------------------------------------------------------------------------
+# Serialization events and output methods
+# ---------------------------------------------------------------------------
+
+ser31:Serialization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "serialization"@en ;
+    skos:definition "A process that converts one XDM sequence into a serialized result."@en ;
+    rdfs:comment "Event, then EventType. The input is an XDM sequence. The event is not that sequence and not a document node. The octet algorithm is not an axiom."@en ;
+    cov:clauseNumber "1" .
+
+ser31:NormalizedSerialization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:Serialization ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ser31:normalizedBy ;
+        owl:someValuesFrom ser31:SequenceNormalization
+    ] ;
+    rdfs:label "normalized serialization"@en ;
+    skos:definition "A process that serializes a sequence after sequence normalization."@en ;
+    rdfs:comment "Event, then EventType. JSON and adaptive serializations are not this class."@en ;
+    cov:clauseNumber "2" .
+
+ser31:XmlOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:NormalizedSerialization ;
+    rdfs:label "XML output method"@en ;
+    skos:definition "A process that writes one normalized sequence as an XML entity."@en ;
+    rdfs:comment "Event, then EventType. The entity is not an XML document class. XML 1.0 and XML 1.1 are both allowed, so neither ontology is a superclass."@en ;
+    cov:clauseNumber "5" .
+
+ser31:XhtmlOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:NormalizedSerialization ;
+    rdfs:label "XHTML output method"@en ;
+    skos:definition "A process that writes one normalized sequence as XHTML."@en ;
+    rdfs:comment "Event, then EventType. Not a subclass of the XML output method. Empty-element and meta rules differ."@en ;
+    cov:clauseNumber "6" .
+
+ser31:HtmlOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:NormalizedSerialization ;
+    rdfs:label "HTML output method"@en ;
+    skos:definition "A process that writes one normalized sequence as HTML."@en ;
+    rdfs:comment "Event, then EventType. Element and attribute writing rules are recorded. They are not axioms of this class."@en ;
+    cov:clauseNumber "7" .
+
+ser31:TextOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:NormalizedSerialization ;
+    rdfs:label "text output method"@en ;
+    skos:definition "A process that writes one normalized sequence as text."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "8" .
+
+ser31:JsonOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:Serialization ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ser31:normalizedBy ;
+        owl:maxCardinality 0
+    ] ;
+    rdfs:label "JSON output method"@en ;
+    skos:definition "A process that writes one XDM sequence as JSON text."@en ;
+    rdfs:comment "Event, then EventType. Sequence normalization does not take place."@en ;
+    cov:clauseNumber "9" .
+
+ser31:AdaptiveOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:Serialization ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ser31:normalizedBy ;
+        owl:maxCardinality 0
+    ] ;
+    rdfs:label "adaptive output method"@en ;
+    skos:definition "A process that writes one XDM sequence in the adaptive layout."@en ;
+    rdfs:comment "Event, then EventType. Sequence normalization does not take place."@en ;
+    cov:clauseNumber "10" .
+
+ser31:ImplementationDefinedOutputMethod a owl:Class , gufo:EventType ;
+    rdfs:subClassOf ser31:Serialization ;
+    rdfs:label "implementation-defined output method"@en ;
+    skos:definition "A process that writes one XDM sequence by an implementation-defined method."@en ;
+    rdfs:comment "Event, then EventType. Whether sequence normalization takes place is not fixed, so this class is not a normalized serialization."@en ;
+    cov:clauseNumber "3" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        ser31:XmlOutputMethod
+        ser31:XhtmlOutputMethod
+        ser31:HtmlOutputMethod
+        ser31:TextOutputMethod
+        ser31:JsonOutputMethod
+        ser31:AdaptiveOutputMethod
+        ser31:ImplementationDefinedOutputMethod
+    ) .
+
+ser31:JsonOutputMethod owl:disjointWith ser31:NormalizedSerialization .
+ser31:AdaptiveOutputMethod owl:disjointWith ser31:NormalizedSerialization .
+ser31:Serialization owl:disjointWith xdm:DocumentNode , xdm:Sequence , xdm:Item .
+
+ser31:SequenceNormalization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith ser31:Serialization ;
+    rdfs:label "sequence normalization"@en ;
+    skos:definition "A process that builds the normalized sequence for a later serialization."@en ;
+    rdfs:comment "Event, then EventType. The result tree is an XDM document node and is not redeclared. Casting and array flattening stay with the function library and are not axioms."@en ;
+    cov:clauseNumber "2" .
+
+# ---------------------------------------------------------------------------
+# Parameters. Each one is a quality.
+# ---------------------------------------------------------------------------
+
+ser31:SerializationParameter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    owl:disjointWith ser31:Serialization ;
+    rdfs:label "serialization parameter"@en ;
+    skos:definition "A named setting carried by one serialization."@en ;
+    rdfs:comment "Quality, then Kind. The value is a literal. The setting is not the serialization event."@en ;
+    cov:clauseNumber "3" .
+
+ser31:AllowDuplicateNamesParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "allow-duplicate-names"@en ;
+    skos:definition "Whether a JSON object may repeat a member name."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:ByteOrderMarkParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "byte-order-mark"@en ;
+    skos:definition "Whether a byte-order mark may precede the encoded octets."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:CdataSectionElementsParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "cdata-section-elements"@en ;
+    skos:definition "The expanded names of elements whose text is written as CDATA."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:DoctypePublicParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "doctype-public"@en ;
+    skos:definition "The public identifier of a document type declaration."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:DoctypeSystemParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "doctype-system"@en ;
+    skos:definition "The system identifier of a document type declaration."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:EncodingParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "encoding"@en ;
+    skos:definition "The character-encoding name chosen for one serialization."@en ;
+    rdfs:comment "Quality, then SubKind. The encoding procedure that produces octets is not an axiom of this setting."@en ;
+    cov:clauseNumber "3" .
+
+ser31:EscapeUriAttributesParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "escape-uri-attributes"@en ;
+    skos:definition "Whether URI attribute values are escaped."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:HtmlVersionParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "html-version"@en ;
+    skos:definition "The HTML version requested for an HTML or XHTML serialization."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:IncludeContentTypeParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "include-content-type"@en ;
+    skos:definition "Whether an HTML or XHTML result carries a content-type meta element."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:IndentParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "indent"@en ;
+    skos:definition "Whether whitespace may be added for readability."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:ItemSeparatorParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "item-separator"@en ;
+    skos:definition "The string placed between adjacent items during sequence normalization."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:JsonNodeOutputMethodParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "json-node-output-method"@en ;
+    skos:definition "The output method used when a node is written as JSON."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:MediaTypeParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "media-type"@en ;
+    skos:definition "The media type associated with the serialized result."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:MethodParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "method"@en ;
+    skos:definition "The name of the output method chosen for one serialization."@en ;
+    rdfs:comment "Quality, then SubKind. The output method itself is the event class, not this setting."@en ;
+    cov:clauseNumber "3" .
+
+ser31:NormalizationFormParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "normalization-form"@en ;
+    skos:definition "The Unicode normalization form requested for character expansion."@en ;
+    rdfs:comment "Quality, then SubKind. The Unicode normalization procedure is not an axiom of this setting."@en ;
+    cov:clauseNumber "3" .
+
+ser31:OmitXmlDeclarationParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "omit-xml-declaration"@en ;
+    skos:definition "Whether the XML declaration is omitted."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:StandaloneParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "standalone"@en ;
+    skos:definition "The standalone value requested for an XML declaration."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:SuppressIndentationParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "suppress-indentation"@en ;
+    skos:definition "The expanded names of elements that are not indented."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:UndeclarePrefixesParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "undeclare-prefixes"@en ;
+    skos:definition "Whether unused namespace prefixes are undeclared."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+ser31:UseCharacterMapsParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "use-character-maps"@en ;
+    skos:definition "The character substitutions requested for one serialization."@en ;
+    rdfs:comment "Quality, then SubKind. Each substitution is a character map, a different class."@en ;
+    cov:clauseNumber "3" .
+
+ser31:VersionParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ser31:SerializationParameter ;
+    rdfs:label "version"@en ;
+    skos:definition "The version token requested for the chosen output method."@en ;
+    rdfs:comment "Quality, then SubKind."@en ;
+    cov:clauseNumber "3" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        ser31:AllowDuplicateNamesParameter
+        ser31:ByteOrderMarkParameter
+        ser31:CdataSectionElementsParameter
+        ser31:DoctypePublicParameter
+        ser31:DoctypeSystemParameter
+        ser31:EncodingParameter
+        ser31:EscapeUriAttributesParameter
+        ser31:HtmlVersionParameter
+        ser31:IncludeContentTypeParameter
+        ser31:IndentParameter
+        ser31:ItemSeparatorParameter
+        ser31:JsonNodeOutputMethodParameter
+        ser31:MediaTypeParameter
+        ser31:MethodParameter
+        ser31:NormalizationFormParameter
+        ser31:OmitXmlDeclarationParameter
+        ser31:StandaloneParameter
+        ser31:SuppressIndentationParameter
+        ser31:UndeclarePrefixesParameter
+        ser31:UseCharacterMapsParameter
+        ser31:VersionParameter
+    ) .
+
+# ---------------------------------------------------------------------------
+# Character maps, constraints, errors
+# ---------------------------------------------------------------------------
+
+ser31:CharacterMap a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character map"@en ;
+    skos:definition "One replacement of a single character by a string."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The substitution is applied before escaping. It is not the serialization event."@en ;
+    cov:clauseNumber "11" .
+
+ser31:WellFormedOutput a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "well-formed output"@en ;
+    skos:definition "The requirement that an XML or XHTML result follow the well-formedness rules of the selected version."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The grammar of that version is not restated here."@en ;
+    cov:clauseNumber "5" .
+
+ser31:SerializationError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "serialization error"@en ;
+    skos:definition "A situation in which a serialization constraint fails."@en ;
+    rdfs:comment "Situation, then SituationType. Error codes are individuals of this situation, not one class per code."@en ;
+    cov:clauseNumber "12" .
+
+# ---------------------------------------------------------------------------
+# Relations
+# ---------------------------------------------------------------------------
+
+ser31:performs a owl:ObjectProperty ;
+    rdfs:label "performs"@en ;
+    skos:definition "Relates a serializer to a serialization it performs."@en ;
+    rdfs:domain ser31:Serializer ;
+    rdfs:range ser31:Serialization ;
+    cov:clauseNumber "12" .
+
+ser31:inputSequence a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "input sequence"@en ;
+    skos:definition "Relates a serialization to the XDM sequence it receives."@en ;
+    rdfs:domain ser31:Serialization ;
+    rdfs:range xdm:Sequence ;
+    cov:clauseNumber "1" .
+
+ser31:normalizedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "normalized by"@en ;
+    skos:definition "Relates a normalized serialization to the sequence normalization that prepared it."@en ;
+    rdfs:domain ser31:NormalizedSerialization ;
+    rdfs:range ser31:SequenceNormalization ;
+    cov:clauseNumber "2" .
+
+ser31:sourceSequence a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "source sequence"@en ;
+    skos:definition "Relates a sequence normalization to the XDM sequence it starts from."@en ;
+    rdfs:domain ser31:SequenceNormalization ;
+    rdfs:range xdm:Sequence ;
+    cov:clauseNumber "2" .
+
+ser31:resultTree a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "result tree"@en ;
+    skos:definition "Relates a sequence normalization to the XDM document node it builds."@en ;
+    rdfs:domain ser31:SequenceNormalization ;
+    rdfs:range xdm:DocumentNode ;
+    cov:clauseNumber "2" .
+
+ser31:parameterOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "parameter of"@en ;
+    skos:definition "Relates a parameter setting to the serialization that carries it."@en ;
+    rdfs:domain ser31:SerializationParameter ;
+    rdfs:range ser31:Serialization ;
+    cov:clauseNumber "3" .
+
+ser31:parameterValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "parameter value"@en ;
+    skos:definition "The literal value of one serialization parameter."@en ;
+    rdfs:domain ser31:SerializationParameter ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "3" .
+
+ser31:appliesCharacterMap a owl:ObjectProperty ;
+    rdfs:label "applies character map"@en ;
+    skos:definition "Relates a serialization to one character substitution it applies."@en ;
+    rdfs:domain ser31:Serialization ;
+    rdfs:range ser31:CharacterMap ;
+    cov:clauseNumber "11" .
+
+ser31:sourceCharacter a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "source character"@en ;
+    skos:definition "The character that a character map replaces."@en ;
+    rdfs:domain ser31:CharacterMap ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "11" .
+
+ser31:replacement a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "replacement"@en ;
+    skos:definition "The string that a character map writes in place of its source character."@en ;
+    rdfs:domain ser31:CharacterMap ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "11" .
+
+ser31:namespaceIri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace IRI"@en ;
+    skos:definition "The IRI of a parameter namespace."@en ;
+    rdfs:domain ser31:ParameterNamespace ;
+    rdfs:range xsd:anyURI ;
+    cov:clauseNumber "1.2" .
+
+ser31:signals a owl:ObjectProperty ;
+    rdfs:label "signals"@en ;
+    skos:definition "Relates a serializer to a serialization error it signals."@en ;
+    rdfs:domain ser31:Serializer ;
+    rdfs:range ser31:SerializationError ;
+    cov:clauseNumber "12" .
+
+ser31:violatesConstraint a owl:ObjectProperty ;
+    rdfs:subPropertyOf markup:violates ;
+    rdfs:label "violates constraint"@en ;
+    skos:definition "Relates a serialization error to the constraint that fails."@en ;
+    rdfs:domain ser31:SerializationError ;
+    rdfs:range markup:Constraint ;
+    cov:clauseNumber "12" .

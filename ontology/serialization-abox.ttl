@@ -1,0 +1,57 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the competency questions. No specification quotation.
+
+<https://hiltonroscoe.com/ns/gufo/serialization#serialization-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/serialization#serialization> ;
+    dc:title "gUFO Serialization 3.1 examples"@en ;
+    rdfs:comment "One XML serialization, one JSON serialization, one parameter, one character map, and one error."@en .
+
+ser31:exampleLanguage a ser31:SerializationLanguage .
+ser31:exampleRecommendation a ser31:SerializationRecommendation ;
+    markup:defines ser31:exampleLanguage .
+ser31:exampleHost a ser31:HostLanguage .
+ser31:exampleSerializer a ser31:Serializer ;
+    ser31:performs ser31:exampleXml ;
+    ser31:signals ser31:exampleError .
+
+ser31:exampleSequence a xdm:Sequence .
+ser31:exampleResult a xdm:DocumentNode .
+ser31:exampleNormalization a ser31:SequenceNormalization ;
+    ser31:sourceSequence ser31:exampleSequence ;
+    ser31:resultTree ser31:exampleResult .
+
+ser31:exampleXml a ser31:XmlOutputMethod ;
+    ser31:inputSequence ser31:exampleSequence ;
+    ser31:normalizedBy ser31:exampleNormalization ;
+    ser31:appliesCharacterMap ser31:exampleMap .
+
+ser31:exampleEncoding a ser31:EncodingParameter ;
+    ser31:parameterValue "UTF-8" ;
+    ser31:parameterOf ser31:exampleXml .
+ser31:exampleMethod a ser31:MethodParameter ;
+    ser31:parameterValue "xml" ;
+    ser31:parameterOf ser31:exampleXml .
+
+ser31:exampleJson a ser31:JsonOutputMethod ;
+    ser31:inputSequence ser31:exampleSequence .
+ser31:exampleAllowDuplicates a ser31:AllowDuplicateNamesParameter ;
+    ser31:parameterValue "yes" ;
+    ser31:parameterOf ser31:exampleJson .
+
+ser31:exampleMap a ser31:CharacterMap ;
+    ser31:sourceCharacter "e" ;
+    ser31:replacement "E" .
+
+ser31:outputNamespace a ser31:ParameterNamespace ;
+    ser31:namespaceIri "http://www.w3.org/2010/xslt-xquery-serialization"^^xsd:anyURI .
+
+ser31:exampleWellFormed a ser31:WellFormedOutput .
+ser31:exampleError a ser31:SerializationError ;
+    ser31:violatesConstraint ser31:exampleWellFormed .
