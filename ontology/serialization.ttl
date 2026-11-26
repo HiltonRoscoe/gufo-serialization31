@@ -86,11 +86,10 @@ ser31:HostLanguage a owl:Class , gufo:Role ;
     rdfs:comment "Object, then Role. The host states conformance for its own environment. It is not the serialization event."@en ;
     cov:clauseNumber "12" .
 
-ser31:ParameterNamespace a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf gufo:AbstractIndividual ;
+ser31:ParameterNamespace a owl:Class , gufo:Type ;
     rdfs:label "parameter namespace"@en ;
     skos:definition "The namespace in which serialization parameter names are defined."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. The namespace is not a parameter and not a document."@en ;
+    rdfs:comment "Type. The namespace is not a parameter and not a document."@en ;
     cov:clauseNumber "1.2" .
 
 # ---------------------------------------------------------------------------
@@ -116,61 +115,60 @@ ser31:NormalizedSerialization a owl:Class , gufo:EventType ;
     rdfs:comment "Event, then EventType. A JSON or adaptive run is not this class. An output method is not this event."@en ;
     cov:clauseNumber "2" .
 
-ser31:OutputMethod a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf gufo:AbstractIndividual ;
+ser31:OutputMethod a owl:Class , gufo:Type ;
     owl:disjointWith ser31:Serialization ;
     rdfs:label "output method"@en ;
     skos:definition "A named way of writing an XDM sequence."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. The serialization run is the event. An output method is not that event."@en ;
+    rdfs:comment "Type. The serialization run is the event. An output method is not that event."@en ;
     cov:clauseNumber "3" .
 
-ser31:XmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:XmlOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "XML output method"@en ;
     skos:definition "The named method for writing one normalized sequence as an XML entity."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. The entity is not an XML document class. XML 1.0 and XML 1.1 are both allowed, so neither ontology is a superclass."@en ;
+    rdfs:comment "Type. This method is not the serialization event. The entity is not an XML document class. XML 1.0 and XML 1.1 are both allowed, so neither ontology is a superclass."@en ;
     cov:clauseNumber "5" .
 
-ser31:XhtmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:XhtmlOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "XHTML output method"@en ;
     skos:definition "The named method for writing one normalized sequence as XHTML."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event and not a subclass of the XML output method. Empty-element and meta rules differ."@en ;
+    rdfs:comment "Type. This method is not the serialization event and not a subclass of the XML output method. Empty-element and meta rules differ."@en ;
     cov:clauseNumber "6" .
 
-ser31:HtmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:HtmlOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "HTML output method"@en ;
     skos:definition "The named method for writing one normalized sequence as HTML."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Element and attribute writing rules are recorded. They are not axioms of this class."@en ;
+    rdfs:comment "Type. This method is not the serialization event. Element and attribute writing rules are recorded. They are not axioms of this class."@en ;
     cov:clauseNumber "7" .
 
-ser31:TextOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:TextOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "text output method"@en ;
     skos:definition "The named method for writing one normalized sequence as text."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event."@en ;
+    rdfs:comment "Type. This method is not the serialization event."@en ;
     cov:clauseNumber "8" .
 
-ser31:JsonOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:JsonOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "JSON output method"@en ;
     skos:definition "The named method for writing one XDM sequence as JSON text."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Sequence normalization does not take place."@en ;
+    rdfs:comment "Type. This method is not the serialization event. Sequence normalization does not take place."@en ;
     cov:clauseNumber "9" .
 
-ser31:AdaptiveOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:AdaptiveOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "adaptive output method"@en ;
     skos:definition "The named method for writing one XDM sequence in the adaptive layout."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Sequence normalization does not take place."@en ;
+    rdfs:comment "Type. This method is not the serialization event. Sequence normalization does not take place."@en ;
     cov:clauseNumber "10" .
 
-ser31:ImplementationDefinedOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+ser31:ImplementationDefinedOutputMethod a owl:Class , gufo:Type ;
     rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "implementation-defined output method"@en ;
     skos:definition "A named method supplied by one implementation."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Whether sequence normalization takes place is not fixed."@en ;
+    rdfs:comment "Type. This method is not the serialization event. Whether sequence normalization takes place is not fixed."@en ;
     cov:clauseNumber "3" .
 
 [] a owl:AllDisjointClasses ;
@@ -384,11 +382,10 @@ ser31:VersionParameter a owl:Class , gufo:SubKind ;
 # Character maps, constraints, errors
 # ---------------------------------------------------------------------------
 
-ser31:CharacterMap a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf gufo:AbstractIndividual ;
+ser31:CharacterMap a owl:Class , gufo:Type ;
     rdfs:label "character map"@en ;
     skos:definition "One replacement of a single character by a string."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. The substitution is applied before escaping. It is not the serialization event."@en ;
+    rdfs:comment "Type. The substitution is applied before escaping. It is not the serialization event."@en ;
     cov:clauseNumber "11" .
 
 ser31:WellFormedOutput a owl:Class , gufo:AbstractIndividualType ;
