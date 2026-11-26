@@ -10,7 +10,7 @@
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/serialization#foundational-cq> a owl:Ontology ;
     dc:title "gUFO Serialization 3.1 competency questions"@en ;
-    rdfs:comment "The spine imports gUFO, markup, and XDM. An XML serialization is an event. A parameter is a quality. JSON serialization is not sequence normalization. A serialization is not a document node."@en .
+    rdfs:comment "The spine imports gUFO, markup, and XDM. The serialization run is an event. An output method is not that event. A parameter is a quality. A serialization is not a document node."@en .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -42,15 +42,19 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/serialization#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/serialization#cq-xml-is-event> a cq:Question ;
-    cq:id "xml-output-is-event" ;
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-xml-run> a cq:Question ;
+    cq:id "xml-run-is-event" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
         PREFIX gufo: <http://purl.org/nemo/gufo#>
-        ASK { ser31:exampleXml a ser31:Serialization , ser31:XmlOutputMethod , gufo:Event }
+        ASK {
+          ser31:exampleRun a ser31:Serialization , ser31:NormalizedSerialization , gufo:Event ;
+            ser31:usesOutputMethod ser31:exampleXml .
+          ser31:exampleXml a ser31:XmlOutputMethod .
+        }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-input-sequence> a cq:Question ;
@@ -61,7 +65,7 @@
     cq:sparql """
         PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
         PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
-        ASK { ser31:exampleXml ser31:inputSequence [ a xdm:Sequence ] }
+        ASK { ser31:exampleRun ser31:inputSequence [ a xdm:Sequence ] }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-result-tree> a cq:Question ;
@@ -86,20 +90,31 @@
         ASK {
           ser31:exampleEncoding a gufo:Quality , ser31:EncodingParameter ;
             ser31:parameterValue "UTF-8" ;
-            ser31:parameterOf ser31:exampleXml .
+            ser31:parameterOf ser31:exampleRun .
         }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-json-method> a cq:Question ;
-    cq:id "json-output-is-serialization" ;
+    cq:id "json-run-uses-method" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX ser31: <https://hiltonroscoe.com/ns/gufo/serialization#>
         PREFIX gufo: <http://purl.org/nemo/gufo#>
-        ASK { ser31:exampleJson a ser31:JsonOutputMethod , ser31:Serialization , gufo:Event }
+        ASK {
+          ser31:exampleJsonRun a ser31:Serialization , gufo:Event ;
+            ser31:usesOutputMethod ser31:exampleJson .
+          ser31:exampleJson a ser31:JsonOutputMethod .
+        }
         """ .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#cq-method-not-run> a cq:Question ;
+    cq:id "output-method-disjoint-serialization" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ser31:OutputMethod ;
+    cq:right ser31:Serialization .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-xml-json> a cq:Question ;
     cq:id "xml-disjoint-json" ;
@@ -138,7 +153,7 @@
         @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
         <https://hiltonroscoe.com/ns/gufo/serialization#probe-document> a owl:Ontology .
-        ser31:exampleXml a xdm:DocumentNode .
+        ser31:exampleRun a xdm:DocumentNode .
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/serialization#cq-json-no-norm> a cq:Question ;

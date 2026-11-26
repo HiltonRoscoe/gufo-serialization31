@@ -18,7 +18,7 @@ ser31:exampleRecommendation a ser31:SerializationRecommendation ;
     markup:defines ser31:exampleLanguage .
 ser31:exampleHost a ser31:HostLanguage .
 ser31:exampleSerializer a ser31:Serializer ;
-    ser31:performs ser31:exampleXml ;
+    ser31:performs ser31:exampleRun ;
     ser31:signals ser31:exampleError .
 
 ser31:exampleSequence a xdm:Sequence .
@@ -27,23 +27,27 @@ ser31:exampleNormalization a ser31:SequenceNormalization ;
     ser31:sourceSequence ser31:exampleSequence ;
     ser31:resultTree ser31:exampleResult .
 
-ser31:exampleXml a ser31:XmlOutputMethod ;
+ser31:exampleXml a ser31:XmlOutputMethod .
+ser31:exampleRun a ser31:NormalizedSerialization ;
     ser31:inputSequence ser31:exampleSequence ;
     ser31:normalizedBy ser31:exampleNormalization ;
+    ser31:usesOutputMethod ser31:exampleXml ;
     ser31:appliesCharacterMap ser31:exampleMap .
 
 ser31:exampleEncoding a ser31:EncodingParameter ;
     ser31:parameterValue "UTF-8" ;
-    ser31:parameterOf ser31:exampleXml .
+    ser31:parameterOf ser31:exampleRun .
 ser31:exampleMethod a ser31:MethodParameter ;
     ser31:parameterValue "xml" ;
-    ser31:parameterOf ser31:exampleXml .
+    ser31:parameterOf ser31:exampleRun .
 
-ser31:exampleJson a ser31:JsonOutputMethod ;
-    ser31:inputSequence ser31:exampleSequence .
+ser31:exampleJson a ser31:JsonOutputMethod .
+ser31:exampleJsonRun a ser31:Serialization ;
+    ser31:inputSequence ser31:exampleSequence ;
+    ser31:usesOutputMethod ser31:exampleJson .
 ser31:exampleAllowDuplicates a ser31:AllowDuplicateNamesParameter ;
     ser31:parameterValue "yes" ;
-    ser31:parameterOf ser31:exampleJson .
+    ser31:parameterOf ser31:exampleJsonRun .
 
 ser31:exampleMap a ser31:CharacterMap ;
     ser31:sourceCharacter "e" ;

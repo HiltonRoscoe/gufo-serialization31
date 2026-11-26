@@ -33,7 +33,8 @@
 # XML 1.1 (Second Edition), 16 August 2006. The pair follows the XML version.
 # T2. Not an import. Expanded names stay xdm:ExpandedQName.
 #
-# Output methods are event classes. Parameters are quality classes.
+# The serialization run is the event. An output method is a class and is not that event.
+# Parameters are quality classes.
 # The octet production is recorded and is not an axiom.
 
 # This module does not owl:imports the spine IRI. That IRI is the shared owner.
@@ -112,66 +113,64 @@ ser31:NormalizedSerialization a owl:Class , gufo:EventType ;
     ] ;
     rdfs:label "normalized serialization"@en ;
     skos:definition "A process that serializes a sequence after sequence normalization."@en ;
-    rdfs:comment "Event, then EventType. JSON and adaptive serializations are not this class."@en ;
+    rdfs:comment "Event, then EventType. A JSON or adaptive run is not this class. An output method is not this event."@en ;
     cov:clauseNumber "2" .
 
-ser31:XmlOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:NormalizedSerialization ;
+ser31:OutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith ser31:Serialization ;
+    rdfs:label "output method"@en ;
+    skos:definition "A named way of writing an XDM sequence."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The serialization run is the event. An output method is not that event."@en ;
+    cov:clauseNumber "3" .
+
+ser31:XmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "XML output method"@en ;
-    skos:definition "A process that writes one normalized sequence as an XML entity."@en ;
-    rdfs:comment "Event, then EventType. The entity is not an XML document class. XML 1.0 and XML 1.1 are both allowed, so neither ontology is a superclass."@en ;
+    skos:definition "The named method for writing one normalized sequence as an XML entity."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. The entity is not an XML document class. XML 1.0 and XML 1.1 are both allowed, so neither ontology is a superclass."@en ;
     cov:clauseNumber "5" .
 
-ser31:XhtmlOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:NormalizedSerialization ;
+ser31:XhtmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "XHTML output method"@en ;
-    skos:definition "A process that writes one normalized sequence as XHTML."@en ;
-    rdfs:comment "Event, then EventType. Not a subclass of the XML output method. Empty-element and meta rules differ."@en ;
+    skos:definition "The named method for writing one normalized sequence as XHTML."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event and not a subclass of the XML output method. Empty-element and meta rules differ."@en ;
     cov:clauseNumber "6" .
 
-ser31:HtmlOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:NormalizedSerialization ;
+ser31:HtmlOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "HTML output method"@en ;
-    skos:definition "A process that writes one normalized sequence as HTML."@en ;
-    rdfs:comment "Event, then EventType. Element and attribute writing rules are recorded. They are not axioms of this class."@en ;
+    skos:definition "The named method for writing one normalized sequence as HTML."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Element and attribute writing rules are recorded. They are not axioms of this class."@en ;
     cov:clauseNumber "7" .
 
-ser31:TextOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:NormalizedSerialization ;
+ser31:TextOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "text output method"@en ;
-    skos:definition "A process that writes one normalized sequence as text."@en ;
-    rdfs:comment "Event, then EventType."@en ;
+    skos:definition "The named method for writing one normalized sequence as text."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event."@en ;
     cov:clauseNumber "8" .
 
-ser31:JsonOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:Serialization ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty ser31:normalizedBy ;
-        owl:maxCardinality 0
-    ] ;
+ser31:JsonOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "JSON output method"@en ;
-    skos:definition "A process that writes one XDM sequence as JSON text."@en ;
-    rdfs:comment "Event, then EventType. Sequence normalization does not take place."@en ;
+    skos:definition "The named method for writing one XDM sequence as JSON text."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Sequence normalization does not take place."@en ;
     cov:clauseNumber "9" .
 
-ser31:AdaptiveOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:Serialization ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty ser31:normalizedBy ;
-        owl:maxCardinality 0
-    ] ;
+ser31:AdaptiveOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "adaptive output method"@en ;
-    skos:definition "A process that writes one XDM sequence in the adaptive layout."@en ;
-    rdfs:comment "Event, then EventType. Sequence normalization does not take place."@en ;
+    skos:definition "The named method for writing one XDM sequence in the adaptive layout."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Sequence normalization does not take place."@en ;
     cov:clauseNumber "10" .
 
-ser31:ImplementationDefinedOutputMethod a owl:Class , gufo:EventType ;
-    rdfs:subClassOf ser31:Serialization ;
+ser31:ImplementationDefinedOutputMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf ser31:OutputMethod ;
     rdfs:label "implementation-defined output method"@en ;
-    skos:definition "A process that writes one XDM sequence by an implementation-defined method."@en ;
-    rdfs:comment "Event, then EventType. Whether sequence normalization takes place is not fixed, so this class is not a normalized serialization."@en ;
+    skos:definition "A named method supplied by one implementation."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This method is not the serialization event. Whether sequence normalization takes place is not fixed."@en ;
     cov:clauseNumber "3" .
 
 [] a owl:AllDisjointClasses ;
@@ -304,7 +303,7 @@ ser31:MethodParameter a owl:Class , gufo:SubKind ;
     rdfs:subClassOf ser31:SerializationParameter ;
     rdfs:label "method"@en ;
     skos:definition "The name of the output method chosen for one serialization."@en ;
-    rdfs:comment "Quality, then SubKind. The output method itself is the event class, not this setting."@en ;
+    rdfs:comment "Quality, then SubKind. The output method is a separate class. This setting is the name chosen for one serialization."@en ;
     cov:clauseNumber "3" .
 
 ser31:NormalizationFormParameter a owl:Class , gufo:SubKind ;
@@ -416,6 +415,13 @@ ser31:performs a owl:ObjectProperty ;
     rdfs:domain ser31:Serializer ;
     rdfs:range ser31:Serialization ;
     cov:clauseNumber "12" .
+
+ser31:usesOutputMethod a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses output method"@en ;
+    skos:definition "Relates a serialization run to the output method it applies."@en ;
+    rdfs:domain ser31:Serialization ;
+    rdfs:range ser31:OutputMethod ;
+    cov:clauseNumber "3" .
 
 ser31:inputSequence a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "input sequence"@en ;
