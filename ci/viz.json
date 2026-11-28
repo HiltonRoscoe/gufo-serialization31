@@ -1,0 +1,7 @@
+{
+  "title": "gufo-serialization31",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "serialization": "serialization.ttl"
+  }
+}
