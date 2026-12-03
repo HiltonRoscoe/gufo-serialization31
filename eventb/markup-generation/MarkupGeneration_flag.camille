@@ -1,0 +1,35 @@
+machine MarkupGeneration_flag /* Superposition. phase is retained. markedFlag is the machine view of structural characters having been produced. The gluing invariant is phase = marked exactly when markedFlag is TRUE. */
+
+refines MarkupGeneration
+
+sees SerMarkupGeneration
+
+variables
+  phase /* Retained from MarkupGeneration. */
+  markedFlag /* Structural characters have been produced. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag markedFlag∈BOOL
+  @glue phase=marked⇔markedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag markedFlag ≔ FALSE
+  end
+
+  event generate /* Same guards as the abstract event. Sets the flag as the phase becomes marked. */
+  refines generate
+  any serializer method
+  where
+  @grd_phase phase=pending
+  @grd_serializer serializer∈Serializer
+  @grd_method method∈OutputMethod
+  then
+  @act_phase phase ≔ marked
+  @act_flag markedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,15 @@
+context SerSignalError /* Carriers of a required serialization error. Phase names are machine state, not a gUFO class. The error stays a situation. */
+
+sets
+  Serializer /* The serializer. Distinct from the serialization and from the error. */
+  SerializationError /* A serialization error. Not a second carrier beside the situation. */
+  Phase
+
+constants
+  open
+  signaled
+
+axioms
+  @phases partition(Phase,{open},{signaled}) /* open before a required error is signaled, signaled after. */
+
+end
