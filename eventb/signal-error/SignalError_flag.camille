@@ -1,0 +1,37 @@
+machine SignalError_flag /* Superposition. phase is retained. signaledFlag is the machine view of a required error having been signaled. The gluing invariant is phase = signaled exactly when signaledFlag is TRUE. */
+
+refines SignalError
+
+sees SerSignalError
+
+variables
+  phase /* Retained from SignalError. */
+  signaledFlag /* A required error has been signaled. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag signaledFlag∈BOOL
+  @glue phase=signaled⇔signaledFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_flag signaledFlag ≔ FALSE
+  end
+
+  event signal /* Same guards as the abstract event. Sets the flag as the phase becomes signaled. */
+  refines signal
+  any serializer error required
+  where
+  @grd_phase phase=open
+  @grd_serializer serializer∈Serializer
+  @grd_error error∈SerializationError
+  @grd_required required∈BOOL
+  @grd_required_true required=TRUE
+  then
+  @act_phase phase ≔ signaled
+  @act_flag signaledFlag ≔ TRUE
+  end
+
+end

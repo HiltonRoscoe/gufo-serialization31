@@ -1,0 +1,43 @@
+machine OctetEncoding_flag /* Superposition. phase and octets are retained. encodedFlag is the machine view of the octet stream having been produced. The gluing invariant is phase = encoded exactly when encodedFlag is TRUE. */
+
+refines OctetEncoding
+
+sees SerOctetEncoding
+
+variables
+  phase /* Retained from OctetEncoding. */
+  octets /* Retained from OctetEncoding. */
+  encodedFlag /* Octets have been produced. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_octets octets∈OctetStream
+  @typing_flag encodedFlag∈BOOL
+  @glue phase=encoded⇔encodedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ characters
+  @init_octets octets ≔ initialOctets
+  @init_flag encodedFlag ≔ FALSE
+  end
+
+  event emit /* Same guards as the abstract event. Sets the flag as the phase becomes encoded. */
+  refines emit
+  any serializer encoding stream name supported
+  where
+  @grd_phase phase=characters
+  @grd_serializer serializer∈Serializer
+  @grd_encoding encoding∈EncodingParameter
+  @grd_stream stream∈CharacterStream
+  @grd_name name∈EncodingName
+  @grd_supported supported∈BOOL
+  @grd_supported_true supported=TRUE
+  then
+  @act_phase phase ≔ encoded
+  @act_octets octets ≔ encode(stream ↦ name)
+  @act_flag encodedFlag ≔ TRUE
+  end
+
+end

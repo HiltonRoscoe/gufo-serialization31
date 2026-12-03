@@ -1,0 +1,26 @@
+machine CharacterExpansion /* Character expansion represents characters of text and attributes. The serializer stays distinct from the serialization. */
+
+sees SerCharacterExpansion
+
+variables
+  phase /* ready, then expanded. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  end
+
+  event expand
+  any serializer
+  where
+  @grd_phase phase=ready
+  @grd_serializer serializer∈Serializer
+  then
+  @act_phase phase ≔ expanded
+  end
+
+end
