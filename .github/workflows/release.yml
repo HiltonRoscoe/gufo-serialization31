@@ -17,5 +17,6 @@ jobs:
     uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@d7f5eca37cd4bac5a5db4045787d83e4f66cf796
     with:
       attach: true
+      release-tag: ${{ needs.release.outputs.release-tag }}
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
