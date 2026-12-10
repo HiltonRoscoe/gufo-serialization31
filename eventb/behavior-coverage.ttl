@@ -1,0 +1,695 @@
+@prefix ser31: <https://hiltonroscoe.com/ns/gufo/serialization#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+
+# Sentences of XSLT and XQuery Serialization 3.1 considered for Rodin.
+# Not part of the reasoned ontology. ontology/serialization.ttl does not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the serialization module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# Closure document for a term declared in ontology/serialization.ttl:
+# https://hiltonroscoe.com/ns/gufo/serialization#serialization.
+# That document imports gUFO and markup. It does not import XDM.
+# The spine https://hiltonroscoe.com/ns/gufo/serialization# declares no domain class.
+# XDM's machines are not restated. The XDM pin in ci/upstream.lock stays
+# 0347265648c9e1944aefffd180132b10e2f08540.
+
+<https://hiltonroscoe.com/ns/gufo/serialization#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Serialization 3.1 Event-B coverage"@en ;
+    rdfs:comment "Sentences of XSLT and XQuery Serialization 3.1 considered for Rodin. Developments are the directories under eventb/. The closure document for a term declared in this repository is https://hiltonroscoe.com/ns/gufo/serialization#serialization."@en .
+
+# --- markup generation -------------------------------------------------------
+
+ser31:EventB-markup-serializer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:Serializer ;
+    ebcov:rodinComponent "SerMarkupGeneration.buc" ;
+    ebcov:rodinElement "Serializer" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#Serializer; class: Classification; claim: carrier set. The set is the serializer that performs markup generation. It is not the serialization."@en ;
+    rdfs:label "markup serializer carrier"@en .
+
+ser31:EventB-markup-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:OutputMethod ;
+    ebcov:rodinComponent "SerMarkupGeneration.buc" ;
+    ebcov:rodinElement "OutputMethod" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#OutputMethod; class: Classification; claim: carrier set. The set is the output method applied during markup generation. The seven method subclasses stay disjoint in OWL and are not copied as constants."@en ;
+    rdfs:label "markup method carrier"@en .
+
+ser31:EventB-markup-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SerMarkupGeneration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending marked. Axiom phases partitions Phase into pending and marked. The constants are machine state, not a gUFO class and not an output method."@en ;
+    rdfs:label "markup phase"@en .
+
+ser31:EventB-markup-generate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "MarkupGeneration.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "method∈OutputMethod" ;
+    ebcov:action "phase ≔ marked" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: pending, after marked. Markup generation produces the character representation of the structural parts of the result: the document type declaration, tags, processing instructions, and comments, and for XML and XHTML the declaration and empty-element tags. The character representation is not an OWL class. ser31:usesOutputMethod stays the functional link. Which of the four phased methods enter this phase is ser31:EventB-phased-methods. The tag spelling is ser31:EventB-tag-spelling. The text method's replacement of a document node is ser31:EventB-text-document."@en ;
+    rdfs:label "markup generation"@en .
+
+ser31:EventB-markup-generate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MarkupGeneration_flag.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "method∈OutputMethod" ;
+    ebcov:action "phase ≔ marked" ;
+    ebcov:action "markedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: pending, after marked. The concrete event sets the flag as the phase becomes marked."@en ;
+    rdfs:label "markup refinement"@en .
+
+ser31:EventB-markup-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MarkupGeneration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals marked exactly when the flag is true. The flag is machine state, not a second output class."@en ;
+    rdfs:label "markup gluing invariant"@en .
+
+ser31:EventB-markup-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MarkupGeneration_flag.bum" ;
+    ebcov:rodinElement "markedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of structural characters. The variable is not a gUFO class."@en ;
+    rdfs:label "markup flag"@en .
+
+# --- character expansion -----------------------------------------------------
+
+ser31:EventB-expansion-serializer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:Serializer ;
+    ebcov:rodinComponent "SerCharacterExpansion.buc" ;
+    ebcov:rodinElement "Serializer" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#Serializer; class: Classification; claim: carrier set. The set is the serializer that performs character expansion. It is not the serialization."@en ;
+    rdfs:label "expansion serializer carrier"@en .
+
+ser31:EventB-expansion-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SerCharacterExpansion.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition ready expanded. Axiom phases partitions Phase into ready and expanded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "expansion phase"@en .
+
+ser31:EventB-expansion-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CharacterExpansion.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: ready, after expanded. Character expansion produces the character representation of text and attribute characters after markup generation. The representation is not an OWL class. The after-state is not marked, so this event does not refine ser31:EventB-markup-generate. URI escaping, CDATA, character mapping, Unicode normalization, and delimiter escaping are separate sentences."@en ;
+    rdfs:label "character expansion"@en .
+
+ser31:EventB-expansion-expand-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharacterExpansion_flag.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:refines "expand" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:action "expandedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: ready, after expanded. The concrete event sets the flag as the phase becomes expanded."@en ;
+    rdfs:label "expansion refinement"@en .
+
+ser31:EventB-expansion-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharacterExpansion_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals expanded exactly when the flag is true. The flag is machine state, not a second character class."@en ;
+    rdfs:label "expansion gluing invariant"@en .
+
+ser31:EventB-expansion-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharacterExpansion_flag.bum" ;
+    ebcov:rodinElement "expandedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of expanded characters. The variable is not a gUFO class."@en ;
+    rdfs:label "expansion flag"@en .
+
+# --- octet encoding ----------------------------------------------------------
+
+ser31:EventB-encoding-serializer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:Serializer ;
+    ebcov:rodinComponent "SerOctetEncoding.buc" ;
+    ebcov:rodinElement "Serializer" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#Serializer; class: Classification; claim: carrier set. The set is the serializer that encodes. It is not the serialization."@en ;
+    rdfs:label "encoding serializer carrier"@en .
+
+ser31:EventB-encoding-parameter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:EncodingParameter ;
+    ebcov:rodinComponent "SerOctetEncoding.buc" ;
+    ebcov:rodinElement "EncodingParameter" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#EncodingParameter; class: Classification; claim: carrier set. The set is the encoding setting. It is not the encoding name, not the octet stream, and not the serialization. ser31:parameterValue stays the functional link."@en ;
+    rdfs:label "encoding parameter carrier"@en .
+
+ser31:EventB-encoding-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SerOctetEncoding.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition characters encoded. Axiom phases partitions Phase into characters and encoded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "encoding phase"@en .
+
+ser31:EventB-encoding-function a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SerOctetEncoding.buc" ;
+    ebcov:rodinElement "encode" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: total function from a character stream and an encoding name to an octet stream. Axiom enc. The character stream, the encoding name, and the octet stream are machine state. They are not classes in the closure. The bit patterns of a particular encoding are ser31:EventB-encoding-algorithm."@en ;
+    rdfs:label "encoding function"@en .
+
+ser31:EventB-encoding-emit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OctetEncoding.bum" ;
+    ebcov:rodinElement "emit" ;
+    ebcov:guard "phase=characters" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "encoding∈EncodingParameter" ;
+    ebcov:guard "stream∈CharacterStream" ;
+    ebcov:guard "name∈EncodingName" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:action "phase ≔ encoded" ;
+    ebcov:action "octets ≔ encode(stream ↦ name)" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: a supported encoding of a character stream, after octets. Encoding converts the character stream produced by the earlier phases into an octet stream. Clause 1 defines serialization as conversion to octets; the octet stream itself is this phase, and the XDM instance that clause 1 starts from is ser31:EventB-instance. supported=TRUE is the case in which the serializer can use the selected encoding. The signal-or-recover choice for an unsupported encoding is ser31:EventB-signal-or-recover. The after-state is not expanded, so this event does not refine ser31:EventB-expansion-expand."@en ;
+    rdfs:label "octet encoding"@en .
+
+ser31:EventB-encoding-emit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OctetEncoding_flag.bum" ;
+    ebcov:rodinElement "emit" ;
+    ebcov:refines "emit" ;
+    ebcov:guard "phase=characters" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "encoding∈EncodingParameter" ;
+    ebcov:guard "stream∈CharacterStream" ;
+    ebcov:guard "name∈EncodingName" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:action "phase ≔ encoded" ;
+    ebcov:action "octets ≔ encode(stream ↦ name)" ;
+    ebcov:action "encodedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: a supported encoding of a character stream, after octets. The concrete event sets the flag as the phase becomes encoded. The octet assignment is the same action."@en ;
+    rdfs:label "encoding refinement"@en .
+
+ser31:EventB-encoding-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OctetEncoding_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals encoded exactly when the flag is true. The flag is machine state, not a second octet class. It does not replace the encode action."@en ;
+    rdfs:label "encoding gluing invariant"@en .
+
+ser31:EventB-encoding-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OctetEncoding_flag.bum" ;
+    ebcov:rodinElement "encodedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of produced octets. The variable is not a gUFO class."@en ;
+    rdfs:label "encoding flag"@en .
+
+# --- required signal ---------------------------------------------------------
+
+ser31:EventB-signal-serializer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:Serializer ;
+    ebcov:rodinComponent "SerSignalError.buc" ;
+    ebcov:rodinElement "Serializer" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#Serializer; class: Classification; claim: carrier set. The set is the serializer that signals. It is not the error and not the serialization."@en ;
+    rdfs:label "signal serializer carrier"@en .
+
+ser31:EventB-signal-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "context" ;
+    ebcov:subject ser31:SerializationError ;
+    ebcov:rodinComponent "SerSignalError.buc" ;
+    ebcov:rodinElement "SerializationError" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationError; class: Classification; claim: carrier set. The set is the serialization error that is signaled. The situation stays one class. Codes are not split into further carriers."@en ;
+    rdfs:label "signal error carrier"@en .
+
+ser31:EventB-signal-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SerSignalError.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition open signaled. Axiom phases partitions Phase into open and signaled. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "signal phase"@en .
+
+ser31:EventB-signal-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:clauseNumber "7.4" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "9" ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "11" ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "machine" ;
+    ebcov:subject ser31:SerializationError ;
+    ebcov:rodinComponent "SignalError.bum" ;
+    ebcov:rodinElement "signal" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "error∈SerializationError" ;
+    ebcov:guard "required∈BOOL" ;
+    ebcov:guard "required=TRUE" ;
+    ebcov:action "phase ≔ signaled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationError; class: Transition; claim: a required error, after signaled. When the edition requires a signal, the serializer signals the serialization error. required=TRUE is that requirement. The codes that only add this requirement are the guard, not subjects: SENR0001, SERE0003, SERE0005, SERE0006, SERE0008, SERE0012, SERE0014, SERE0020, SEPM0009, SEPM0010, SESU0011, and SESU0013. Where SESU0007 requires a signal and does not offer recovery, it is the same guard. Appendix C restates those conditions. What the host does after the signal is ser31:EventB-host-handling. A choice between signaling and recovery is ser31:EventB-signal-or-recover. The error class is not reclassified."@en ;
+    rdfs:label "required signal"@en .
+
+ser31:EventB-signal-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ser31:SerializationError ;
+    ebcov:rodinComponent "SignalError_flag.bum" ;
+    ebcov:rodinElement "signal" ;
+    ebcov:refines "signal" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "serializer∈Serializer" ;
+    ebcov:guard "error∈SerializationError" ;
+    ebcov:guard "required∈BOOL" ;
+    ebcov:guard "required=TRUE" ;
+    ebcov:action "phase ≔ signaled" ;
+    ebcov:action "signaledFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationError; class: Transition; claim: a required error, after signaled. The concrete event sets the flag as the phase becomes signaled."@en ;
+    rdfs:label "signal refinement"@en .
+
+ser31:EventB-signal-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignalError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals signaled exactly when the flag is true. The flag is machine state, not a second error class."@en ;
+    rdfs:label "signal gluing invariant"@en .
+
+ser31:EventB-signal-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignalError_flag.bum" ;
+    ebcov:rodinElement "signaledFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a signaled error. The variable is not a gUFO class."@en ;
+    rdfs:label "signal flag"@en .
+
+# --- recorded, checker rejections --------------------------------------------
+
+ser31:EventB-phased-methods a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:OutputMethod ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#OutputMethod; class: Transition; claim: the four phased methods, after the phase list runs. XML, HTML, XHTML, and Text use the five phases, and JSON and Adaptive do not run sequence normalization. EventBText rejects the guard: not Event-B text at '∨' in method∈XmlOutputMethod∨method∈HtmlOutputMethod∨method∈XhtmlOutputMethod∨method∈TextOutputMethod. The same rejection meets method∈JsonOutputMethod∨method∈AdaptiveOutputMethod. The sentence is recorded. It is not replaced by a boolean and it is not a guard on ser31:EventB-markup-generate, ser31:EventB-expansion-expand, or ser31:EventB-encoding-emit. The subclass disjointness stays ser31:EventB-method-disjoint."@en ;
+    rdfs:label "phased methods"@en .
+
+ser31:EventB-tag-spelling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: a character that must be escaped, after its character reference. Element markup, attribute writing, and character-data writing spell tags and references. EventBText rejects the action: not Event-B text at '\"' in text ≔ \"&lt;\". The sentence is recorded. It is not replaced by a flag and it is not an action of ser31:EventB-markup-generate or ser31:EventB-expansion-expand. HTML element identity is ser31:EventB-html-elements."@en ;
+    rdfs:label "tag spelling"@en .
+
+ser31:EventB-character-splice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:CharacterMap ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#CharacterMap; class: Transition; claim: a mapped occurrence, after the surrounding text with the replacement spliced in. Occurrences of a listed character are replaced by the corresponding string. EventBText rejects the action: not Event-B text at '⌢' in written ≔ left ⌢ replacement ⌢ right. The sentence is recorded. It is not replaced by a flag and it is not an action of ser31:EventB-expansion-expand. ser31:replacement stays the functional link."@en ;
+    rdfs:label "character splice"@en .
+
+ser31:EventB-character-domain a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:CharacterMap ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#CharacterMap; class: Transition; claim: the character is listed in the map, after the replacement is enabled. Mapping applies to a character the map specifies. EventBText rejects the guard character ∈ dom(map): has unknown operator dom. The sentence is recorded. It is not replaced by a boolean and it is not a guard on ser31:EventB-expansion-expand."@en ;
+    rdfs:label "character-map domain"@en .
+
+ser31:EventB-mapped-skip-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:CharacterMap ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#CharacterMap; class: Transition; claim: the character was mapped, after escaping is skipped. A mapped character is not escaped and is not normalized. EventBText rejects the guard: not Event-B text at '¬' in ¬(mapped=TRUE). The sentence is recorded. It is not replaced by a boolean and it is not a guard on ser31:EventB-expansion-expand."@en ;
+    rdfs:label "mapped character skips escaping"@en .
+
+ser31:EventB-case-fold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: Latin capitals folded for a comparison, after the comparison. A comparison without regard to case folds A-Z to a-z and then compares code points. EventBText rejects the action folded ≔ lower(text): has unknown operator lower. The sentence is recorded. It is not replaced by a boolean. HTML name comparison uses the same folding."@en ;
+    rdfs:label "case-blind comparison"@en .
+
+ser31:EventB-version-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:VersionParameter ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#VersionParameter; class: Transition; claim: a version token above 1.0, after the version rule that depends on that order. Undeclare-prefixes and minimized-tag spacing depend on the version being greater than 1.0 or the HTML version being less than 5. EventBText rejects the guard: not Event-B text at '>' in version>1. The same rejection meets htmlVersion<5 at '<'. The sentence is recorded. It is not replaced by a boolean. ser31:parameterValue stays the functional link."@en ;
+    rdfs:label "version order"@en .
+
+ser31:EventB-json-delimiters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Transition; claim: JSON or adaptive delimiters, after the delimited text. Arrays, objects, and adaptive constructors are written with delimiter characters. EventBText rejects the action: not Event-B text at '\"' in json ≔ \"[\" ⌢ members ⌢ \"]\". The sentence is recorded. It is not replaced by a flag. The items inside the delimiters are ser31:EventB-json-items."@en ;
+    rdfs:label "JSON delimiters"@en .
+
+# --- recorded, not imported --------------------------------------------------
+
+ser31:EventB-instance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Sequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Serialization converts one XDM instance into octets. The closure document https://hiltonroscoe.com/ns/gufo/serialization#serialization imports gUFO and markup and does not import XDM. The sequence is not a carrier. The octet phase, once a character stream exists, is ser31:EventB-encoding-emit. ser31:inputSequence stays the functional link. XDM's own machines are not restated."@en ;
+    rdfs:label "input instance"@en .
+
+ser31:EventB-normalize-tree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#SequenceNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Sequence normalization builds a result tree, a document node, through the intermediate sequences S1 to S7. Copying items, dropping a zero-length text node, and constructing the document node all produce XDM individuals. XDM is not imported by the closure document. The steps are not carriers here. XDM's infoset construction, text discard, and infoset mapping are not restated. ser31:resultTree stays the functional link. Casting and array flattening are ser31:EventB-functions."@en ;
+    rdfs:label "normalization result tree"@en .
+
+ser31:EventB-functions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#SequenceNormalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Casting to xs:string, array:flatten, fn:string, format-number, fn:normalize-unicode, and fn:escape-html-uri are the function library. The closure document does not import that ontology. URI escaping's percent-encoding step is this sentence. The character-expansion phase around it is ser31:EventB-expansion-expand."@en ;
+    rdfs:label "function library"@en .
+
+ser31:EventB-parameter-extract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. A data-model instance supplies parameter settings by evaluating XPath, XQuery, or XSLT expressions. The closure document imports neither XPath 3.1 nor XDM. The static context and the dynamic context are not classes here. SEPM0017, SEPM0018, and SEPM0019 name failures of that evaluation and are not a second passage."@en ;
+    rdfs:label "parameter extraction"@en .
+
+ser31:EventB-meta a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ElementNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The first phase adds a meta element and discards an existing one when include-content-type asks for it. The element is an XDM node. XDM is not imported by the closure document. The phase is skipped for the other defined methods. ser31:IncludeContentTypeParameter stays a quality."@en ;
+    rdfs:label "content-type meta element"@en .
+
+ser31:EventB-unicode-normalization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:NormalizationFormParameter ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#NormalizationFormParameter; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/charmod#. Unicode normalization removes alternative representations as UAX 15 specifies, and the character-model normalization note is the same process. The closure document does not import the character model. Charmod's transcoding machine is not restated. The normalization-form setting stays a quality. A form the serializer does not support is a required signal on ser31:EventB-signal-event."@en ;
+    rdfs:label "Unicode normalization"@en .
+
+ser31:EventB-encoding-algorithm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/charmod#. The octets of a named encoding, including UTF-8 and UTF-16, are that encoding's algorithm. The closure document does not import the character model. The phase that applies some supported encoding is ser31:EventB-encoding-emit. Charmod's machines are not restated."@en ;
+    rdfs:label "encoding algorithm"@en .
+
+ser31:EventB-xml-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. A well-formed XML entity follows the selected XML recommendation, and names follow the namespaces recommendation of that version. The closure document imports neither https://hiltonroscoe.com/ns/gufo/xml# nor https://hiltonroscoe.com/ns/gufo/xml11#, and neither https://hiltonroscoe.com/ns/gufo/xmlns# nor https://hiltonroscoe.com/ns/gufo/xmlns11#. The version parameter selects one of the pair. The constraint class stays ser31:EventB-well-formed. Failure to satisfy the rules is a required signal on ser31:EventB-signal-event."@en ;
+    rdfs:label "XML grammar"@en .
+
+ser31:EventB-html-elements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Not imported; claim: not-imported. The closure document imports gUFO and markup. No HTML ontology is imported, and this row does not invent an ontology IRI. Empty-element, void-element, inline, and formatted-element decisions, and the URI attribute list, use HTML element classifications that are not carriers. The character spelling of those tags is ser31:EventB-tag-spelling."@en ;
+    rdfs:label "HTML elements"@en .
+
+ser31:EventB-text-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The text method replaces the normalized document node with a new document node whose one child is a text node of that string value. The node is XDM. XDM is not imported by the closure document. Markup generation's character phase is ser31:EventB-markup-generate and does not perform this replacement."@en ;
+    rdfs:label "text-method document"@en .
+
+ser31:EventB-json-items a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Item ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Item; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. JSON and adaptive serialization write maps, arrays, atomics, nodes, and functions. Those items are XDM. XDM is not imported by the closure document. XDM's machines are not restated. Delimiter characters are ser31:EventB-json-delimiters. A JSON number that the grammar cannot represent is a required signal on ser31:EventB-signal-event."@en ;
+    rdfs:label "JSON and adaptive items"@en .
+
+ser31:EventB-host-eval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:HostLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#HostLanguage; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xslt30#. Where the edition evaluates an XSLT instruction, the behavior is XSLT 3.0, and where it evaluates an XQuery expression, the behavior is XQuery 3.1. The closure document imports neither https://hiltonroscoe.com/ns/gufo/xslt30# nor https://hiltonroscoe.com/ns/gufo/xquery#. The host publication stays a role. Node copying during normalization is this sentence."@en ;
+    rdfs:label "host-language evaluation"@en .
+
+ser31:EventB-schema a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Appendix B is a schema in the XSD 1.0 structures edition of 28 October 2004. The structures ontology is a different edition and is not imported by the closure document. Parameter classes are not element declarations."@en ;
+    rdfs:label "parameter schema"@en .
+
+# --- recorded, unresolved ----------------------------------------------------
+
+ser31:EventB-signal-or-recover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:SerializationError ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationError; class: Undetermined; claim: unresolved. The edition gives two after-states and does not choose: signal the error, or recover. Recovery ignores a doctype or standalone request when the root is not a single element, and an unsupported encoding other than UTF-8 or UTF-16 may be replaced by one of those two. The sentence is not ser31:EventB-signal-event, whose after-state is only signaled."@en ;
+    rdfs:label "signal or recover"@en .
+
+ser31:EventB-defined-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:ImplementationDefinedOutputMethod ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#ImplementationDefinedOutputMethod; class: Undetermined; claim: unresolved. For an implementation-defined output method, whether sequence normalization runs, and whether any phase is skipped or reordered, is implementation-defined. The edition does not choose one after-state."@en ;
+    rdfs:label "implementation-defined method"@en .
+
+ser31:EventB-indent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:IndentParameter ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#IndentParameter; class: Undetermined; claim: unresolved. Indentation may add, elide, or replace whitespace, and the reconstructed tree may therefore differ. The edition does not choose one after-state. The most restrictive applicable constraint is a static priority, not a phase."@en ;
+    rdfs:label "optional indentation"@en .
+
+ser31:EventB-skip-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Undetermined; claim: unresolved. A serializer may skip the encoding phase and return Unicode characters. The effect is implementation-defined. The edition does not choose one after-state. The defined encoding phase is ser31:EventB-encoding-emit."@en ;
+    rdfs:label "optional skip of encoding"@en .
+
+ser31:EventB-gt-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Undetermined; claim: unresolved. Where XML defines a built-in entity for greater-than but does not require it, whether the character is escaped is implementation-dependent. The edition does not choose one after-state."@en ;
+    rdfs:label "optional greater-than escape"@en .
+
+ser31:EventB-reconstructed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Undetermined; claim: unresolved. A reconstructed tree matches the result tree except for permitted differences the edition lists and does not choose among: attribute and namespace order, base URI, document URI, unparsed entities, type annotations, nilled, defaults, and extra namespace nodes. The document node is also outside the closure, and the unresolved choice is why this sentence is not machined."@en ;
+    rdfs:label "reconstructed-tree differences"@en .
+
+ser31:EventB-byte-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:ByteOrderMarkParameter ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#ByteOrderMarkParameter; class: Undetermined; claim: unresolved. The actual octet order of a byte-order mark is implementation-dependent. The edition does not choose one after-state."@en ;
+    rdfs:label "byte-order octets"@en .
+
+ser31:EventB-json-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: none; class: Undetermined; claim: unresolved. The order of JSON object members, and the order of adaptive map entries, is implementation-dependent. A JSON number may use any lexical form the grammar allows. Adaptive parentheses around a singleton, and numeric character references for ambiguous characters, are optional. The edition does not choose one after-state."@en ;
+    rdfs:label "JSON and adaptive choices"@en .
+
+ser31:EventB-adaptive-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:AdaptiveOutputMethod ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#AdaptiveOutputMethod; class: Undetermined; claim: unresolved. If a value cannot be written because it would cause a serialization error, adaptive behavior is implementation-defined. The edition does not choose one after-state. The intention to avoid an error is not a required after-state."@en ;
+    rdfs:label "adaptive error behavior"@en .
+
+ser31:EventB-host-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:HostLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#HostLanguage; class: Undetermined; claim: unresolved. The host decides how parameter values are supplied, and it decides how an invalid parameter value is handled. This specification does not choose one after-state. The parameter qualities stay ser31:EventB-parameters."@en ;
+    rdfs:label "host-chosen parameter values"@en .
+
+ser31:EventB-host-handling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12" ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:HostLanguage ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#HostLanguage; class: Undetermined; claim: unresolved. The host specifies how a signaled serialization error is handled. This specification does not choose that after-state. The signal itself is ser31:EventB-signal-event."@en ;
+    rdfs:label "host error handling"@en .
+
+ser31:EventB-xhtml-legacy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ser31:XhtmlOutputMethod ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/serialization#Serialization; carrier: https://hiltonroscoe.com/ns/gufo/serialization#XhtmlOutputMethod; class: Undetermined; claim: unresolved. Whether an empty element is serialized in the minimized form when the HTML content model does not settle it, and the effect on legacy user agents, is not a single after-state the edition chooses. The content-model test itself is ser31:EventB-html-elements."@en ;
+    rdfs:label "XHTML empty-element choice"@en .
+
+# --- left in OWL -------------------------------------------------------------
+
+ser31:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:SerializationLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The language, the recommendation, and the serialization event type are true of the individuals with no before and no after. The conversion of an instance is ser31:EventB-instance."@en ;
+    rdfs:label "language classification"@en .
+
+ser31:EventB-keywords a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the RFC 2119 keywords name requirement strength. They are not a phase of serialization. Implementation-defined and implementation-dependent name two kinds of unspecified choice. A choice with no single after-state is recorded on the unresolved rows, not here."@en ;
+    rdfs:label "requirement keywords"@en .
+
+ser31:EventB-namespaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:ParameterNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#ParameterNamespace; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/serialization#namespaceIri. The output, XML, XHTML, SVG, and MathML namespace IRIs are fixed names. An element is in a namespace when its namespace URI equals that name. There is no before and no after."@en ;
+    rdfs:label "namespace names"@en .
+
+ser31:EventB-parameters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:SerializationParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationParameter; class: Classification; claim: disjoint. The twenty-one parameter classes are pairwise disjoint qualities. ser31:parameterValue is functional and stays the link from a setting to its literal. ser31:parameterOf stays inherence. An additional parameter is namespace-qualified and is not in the output declaration namespace. None of this is a phase."@en ;
+    rdfs:label "parameter classification"@en .
+
+ser31:EventB-method-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:clauseNumber "8" ;
+    ebcov:clauseNumber "9" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:OutputMethod ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#OutputMethod; class: Classification; claim: disjoint. The seven output methods are pairwise disjoint types, and each is disjoint from the serialization event. JSON and Adaptive are disjoint from normalized serialization. ser31:usesOutputMethod stays functional. The phase list that those methods do or do not enter is ser31:EventB-phased-methods."@en ;
+    rdfs:label "output-method disjointness"@en .
+
+ser31:EventB-influence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "7.4" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:OutputMethod ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#OutputMethod; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/serialization#usesOutputMethod. Each influence table says which parameters apply to one method. It does not compute a value and it is not a second parameter class. It is not a phase."@en ;
+    rdfs:label "parameter influence tables"@en .
+
+ser31:EventB-well-formed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:WellFormedOutput ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#WellFormedOutput; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The well-formed-output requirement is a constraint. The grammar it points at is ser31:EventB-xml-grammar. Failure is a required signal on ser31:EventB-signal-event, not a reclassification of the constraint."@en ;
+    rdfs:label "well-formed output"@en .
+
+ser31:EventB-error-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:SerializationError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#SerializationError; class: Classification; claim: the code names a value. SERE0015, SERE0021, SERE0022, SERE0023, SEPM0017, SEPM0018, and SEPM0019 name the error a computation produces. The class is in the closure. A code the edition uses to require a signal is a guard of ser31:EventB-signal-event and has no row of its own. SEPM0004 and the unsupported-encoding choice are ser31:EventB-signal-or-recover. SEPM0016 is ser31:EventB-host-values."@en ;
+    rdfs:label "value-only error codes"@en .
+
+ser31:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ser31:HostLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/serialization#HostLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#NormativePublication. A host includes this specification by reference and must not change its semantic definitions except by subsetting or compatible extension. ser31:performs and ser31:signals stay links. There is no before and no after. How the host handles an error is ser31:EventB-host-handling."@en ;
+    rdfs:label "host conformance"@en .
+
+ser31:EventB-bibliography a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the entries are publications, not a phase. Normative and informative bibliographic entries are citation records. They are not domain classes and they have no before and no after."@en ;
+    rdfs:label "bibliography"@en .
+
+ser31:EventB-changelog a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F.1" ;
+    ebcov:clauseNumber "F.2" ;
+    ebcov:clauseNumber "F.3" ;
+    ebcov:clauseNumber "F.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the log is editorial history, not a phase. The four change logs are non-normative. They add no enabling condition and no after-state."@en ;
+    rdfs:label "change log"@en .

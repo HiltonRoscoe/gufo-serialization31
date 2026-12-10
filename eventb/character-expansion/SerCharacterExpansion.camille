@@ -1,0 +1,14 @@
+context SerCharacterExpansion /* Carriers of character expansion. Phase names are machine state, not a gUFO class. */
+
+sets
+  Serializer /* The serializer. Distinct from the serialization. */
+  Phase
+
+constants
+  ready
+  expanded
+
+axioms
+  @phases partition(Phase,{ready},{expanded}) /* ready before character expansion, expanded after. */
+
+end

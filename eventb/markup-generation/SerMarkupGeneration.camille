@@ -1,0 +1,15 @@
+context SerMarkupGeneration /* Carriers of markup generation. Phase names are machine state, not a gUFO class. The output-method subclasses stay disjoint in OWL. */
+
+sets
+  Serializer /* The serializer. Distinct from the serialization. */
+  OutputMethod /* An output method. Distinct from the serialization. */
+  Phase
+
+constants
+  pending
+  marked
+
+axioms
+  @phases partition(Phase,{pending},{marked}) /* pending before structural characters are produced, marked after. */
+
+end

@@ -1,0 +1,27 @@
+machine MarkupGeneration /* Markup generation produces the character representation of structure. The method and the serializer stay distinct from the serialization. */
+
+sees SerMarkupGeneration
+
+variables
+  phase /* pending, then marked. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event generate
+  any serializer method
+  where
+  @grd_phase phase=pending
+  @grd_serializer serializer∈Serializer
+  @grd_method method∈OutputMethod
+  then
+  @act_phase phase ≔ marked
+  end
+
+end

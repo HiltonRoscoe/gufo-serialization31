@@ -1,0 +1,22 @@
+context SerOctetEncoding /* Carriers of the encoding phase. The character stream, the encoding name, and the octet stream are machine state. Phase names are machine state. */
+
+sets
+  Serializer /* The serializer. Distinct from the serialization. */
+  EncodingParameter /* The encoding setting. Distinct from the serialization and from the octet stream. */
+  CharacterStream
+  EncodingName
+  OctetStream
+  Phase
+
+constants
+  encode
+  initialOctets
+  characters
+  encoded
+
+axioms
+  @enc encode ∈ CharacterStream × EncodingName → OctetStream /* Total conversion from a character stream and an encoding name to octets. */
+  @initial initialOctets ∈ OctetStream
+  @phases partition(Phase,{characters},{encoded}) /* characters before encoding, encoded after. */
+
+end

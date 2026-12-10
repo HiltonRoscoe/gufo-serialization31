@@ -1,0 +1,35 @@
+machine OctetEncoding /* Encoding converts a character stream into an octet stream when the serializer supports the encoding name. The parameter, the name, and the octets stay distinct. */
+
+sees SerOctetEncoding
+
+variables
+  phase /* characters, then encoded. */
+  octets /* The octet stream. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_octets octets∈OctetStream
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ characters
+  @init_octets octets ≔ initialOctets
+  end
+
+  event emit
+  any serializer encoding stream name supported
+  where
+  @grd_phase phase=characters
+  @grd_serializer serializer∈Serializer
+  @grd_encoding encoding∈EncodingParameter
+  @grd_stream stream∈CharacterStream
+  @grd_name name∈EncodingName
+  @grd_supported supported∈BOOL
+  @grd_supported_true supported=TRUE
+  then
+  @act_phase phase ≔ encoded
+  @act_octets octets ≔ encode(stream ↦ name)
+  end
+
+end

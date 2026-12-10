@@ -1,0 +1,29 @@
+machine SignalError /* A serializer signals a serialization error when the edition requires the signal. The error, the serializer, and the serialization stay distinct. */
+
+sees SerSignalError
+
+variables
+  phase /* open, then signaled. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event signal
+  any serializer error required
+  where
+  @grd_phase phase=open
+  @grd_serializer serializer∈Serializer
+  @grd_error error∈SerializationError
+  @grd_required required∈BOOL
+  @grd_required_true required=TRUE
+  then
+  @act_phase phase ≔ signaled
+  end
+
+end
